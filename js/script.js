@@ -41,12 +41,15 @@
       const item = btn.closest('.faq-item');
       const isOpen = item.classList.contains('open');
 
-      /* Fermer tous les autres */
       document.querySelectorAll('.faq-item.open').forEach(other => {
-        if (other !== item) other.classList.remove('open');
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
       });
 
       item.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
     });
   });
 
